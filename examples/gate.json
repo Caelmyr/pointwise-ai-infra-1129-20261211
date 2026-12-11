@@ -1,0 +1,11 @@
+{
+  "edition": "gate",
+  "speech": {
+    "positive": 4,
+    "frames": 8
+  },
+  "background": {
+    "positive": 0,
+    "frames": 8
+  }
+}

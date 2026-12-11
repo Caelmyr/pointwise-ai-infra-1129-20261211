@@ -1,0 +1,9 @@
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:23101:23101"
+    volumes:
+      - reelbench-state:/var/reelbench
+volumes:
+  reelbench-state:

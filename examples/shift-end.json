@@ -1,0 +1,18 @@
+{
+  "name": "shift-b",
+  "reel": "shift",
+  "start": 8,
+  "rate": 8000,
+  "detector": "gate",
+  "positive": 4,
+  "samples": [
+    1800,
+    -2600,
+    1600,
+    -7,
+    15,
+    843,
+    -8005,
+    503
+  ]
+}
