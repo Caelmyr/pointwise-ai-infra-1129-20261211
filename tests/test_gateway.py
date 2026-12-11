@@ -62,6 +62,10 @@ class TestGateway(unittest.TestCase):
         self.assertEqual(self.invoke('GET', '/healthz')['staged'], 1)
 
     def test_media_route_compares_receipt_bytes_to_source(self):
+        # GATE gold standard (speech 4/8, background 0/8) calibrates the
+        # gate span with one positive of eight to a speech share of 1/4,
+        # which is below one half and therefore permits the 8-bit listen mode.
+        self.invoke('POST', '/calibrate', GATE)
         self.invoke('POST', '/append', span('tale', positive=1))
         package = self.invoke('POST', '/stage/tale', {'mode': 'listen'})
         self.invoke('POST', '/collect', package['envelope'])

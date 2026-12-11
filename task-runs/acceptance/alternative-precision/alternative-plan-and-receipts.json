@@ -1,0 +1,39 @@
+{
+  "chosen": [
+    {
+      "bits": 16,
+      "frames": 8,
+      "mode": "native",
+      "payload_bytes": 16,
+      "reel": "anchor",
+      "wav": "task-runs/acceptance/alternative-precision/wav/anchor-native.wav"
+    },
+    {
+      "bits": 16,
+      "frames": 8,
+      "mode": "native",
+      "payload_bytes": 16,
+      "reel": "broad",
+      "wav": "task-runs/acceptance/alternative-precision/wav/broad-native.wav"
+    }
+  ],
+  "deferred": [
+    {
+      "least_allowed_payload_bytes": 8,
+      "modes": [
+        "native",
+        "listen"
+      ],
+      "reel": "spare",
+      "would_fit_remaining_capacity": false
+    }
+  ],
+  "receipts": [
+    "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+    "b99a76a383c8ebf6cf0e50220c311c28411a9f5517a5f1c3f5c9533e2726764b"
+  ],
+  "rule": "precision-first-native",
+  "waiting": [
+    "spare"
+  ]
+}

@@ -54,8 +54,8 @@ class Workbench:
         for name in request.reels:
             self.require_open(records, name)
             reel = self.load(records, name)
-            entries.append((reel, gauges.observed_report(reel.readings(), inventory)))
-        report, chosen = dispatch.plan(entries, request)
+            entries.append((reel, gauges.calibrated_report(reel.readings(), inventory)))
+        report, chosen = dispatch.plan_coverage(entries, request)
         source = {reel.name: reel for reel, _ in entries}
         staged = [self.write_parcel(records, source[offer.reel], offer) for offer in chosen]
         return {
@@ -101,6 +101,11 @@ class Workbench:
             if previous['envelope'] != envelope.view():
                 raise pcm.Conflict('a different recording already closed this reel')
             return courier.receipt_view(previous)
+        # The authorization freezes the source identity the offer was staged
+        # against; intake must represent the reel as it exists now, so a parcel
+        # prepared before a legal continuation cannot close the updated reel.
+        current = self.load(records, permit['reel'])
+        courier.verify_source(permit, current.identity)
         received = courier.accept(permit, envelope)
         records.receive(received)
         return received
@@ -129,7 +134,7 @@ class Workbench:
         return gauges.calibration_inventory(records.calibrations())
 
     def proof(self, records, reel):
-        return gauges.observed_report(reel.readings(), self.inventory(records))
+        return gauges.calibrated_report(reel.readings(), self.inventory(records))
 
     @staticmethod
     def write_parcel(records, reel, offer):

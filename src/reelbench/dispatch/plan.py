@@ -48,6 +48,29 @@ def choose(options, budget):
     return Load(tuple(delivered), tuple(waiting), budget)
 
 
+def choose_coverage(options, budget):
+    """Shift policy that maximizes the number of complete recordings heard.
+
+    Candidates arrive in the clerk's request order; each reel's cheapest
+    representation allowed by its calibrated witness is selected (8-bit
+    ``listen`` when the estimated speech share is below one half, otherwise
+    the only permissible 16-bit ``native``).  The reel ships when that charge
+    fits the remaining PCM budget and is deferred to the next shift otherwise.
+    Every requested reel is still decided exactly once by ``Load``.
+    """
+    delivered = []
+    waiting = []
+    left = budget
+    for candidates in options:
+        chosen = min(candidates, key=lambda offer: (offer.charge, offer.mode))
+        if chosen.charge > left:
+            waiting.append(chosen.reel)
+            continue
+        left -= chosen.charge
+        delivered.append(chosen)
+    return Load(tuple(delivered), tuple(waiting), budget)
+
+
 def compare(options):
     return {
         rows[0].reel: {row.mode: row.charge for row in rows}

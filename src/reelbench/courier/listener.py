@@ -22,9 +22,15 @@ def verify_source(permit, source_digest):
 
 
 def verify_audio(permit, audio):
-    """The current listener checks media extent and uses the staged mode label."""
+    """The current listener checks the complete media extent and mode label."""
     if audio.frames != permit['frames'] or audio.rate != permit['rate_hz']:
         raise pcm.Conflict('received media extent differs from the offer')
+    expected_width = pcm.expected_width(permit['mode'])
+    if audio.width != expected_width:
+        raise pcm.Conflict(
+            f'received WAV bit depth is {audio.width * 8}-bit but the '
+            f'{permit["mode"]} authorization requires {expected_width * 8}-bit'
+        )
 
 
 def accept(permit, envelope):

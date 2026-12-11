@@ -13,7 +13,10 @@ class TestLedger(unittest.TestCase):
         self.desk = desk(self)
         self.desk.do('calibrate', body=FLOOR)
         self.desk.do('calibrate', body=GATE)
-        self.desk.do('append', body=span('story', detector='floor', positive=1))
+        # Four positives on eight floor-edition frames calibrate to a zero
+        # speech share (floor detects all speech but also half of background),
+        # so both native and listen representations are permissible.
+        self.desk.do('append', body=span('story', detector='floor', positive=4))
 
     def test_calibration_cannot_be_silently_changed_for_a_bound_edition(self):
         same = self.desk.do('calibrate', body=FLOOR)
@@ -37,7 +40,7 @@ class TestLedger(unittest.TestCase):
     def test_closed_reel_replays_original_span_and_rejects_late_source_change(self):
         parcel = self.desk.do('stage', 'story', {'mode': 'native'})
         self.desk.do('collect', body=parcel['envelope'])
-        same = self.desk.do('append', body=span('story', detector='floor', positive=1))
+        same = self.desk.do('append', body=span('story', detector='floor', positive=4))
         self.assertFalse(same['created'])
         with self.assertRaisesRegex(pcm.Conflict, 'already closed'):
             self.desk.do('append', body=span('story', key='last', start=8))

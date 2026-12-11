@@ -1,0 +1,11 @@
+{
+  "background": {
+    "frames": 16,
+    "positive": 8
+  },
+  "edition": "floor",
+  "speech": {
+    "frames": 16,
+    "positive": 16
+  }
+}

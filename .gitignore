@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 *.sqlite3
 *.sqlite3-*
+task-runs/
+.pytest_cache/

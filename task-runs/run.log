@@ -1,0 +1,163 @@
+==================================================================
+ ReelBench targeted unittest suite (2026-12-11T04:40:24Z)
+ command: PYTHONPATH=src python3 -m unittest discover -s tests -v
+==================================================================
+test_empty_readings_are_insufficient_and_distinct (test_calibration.TestMixtureCalibration.test_empty_readings_are_insufficient_and_distinct) ... ok
+test_exact_fractions_are_retained_for_non_trivial_counts (test_calibration.TestMixtureCalibration.test_exact_fractions_are_retained_for_non_trivial_counts) ... ok
+test_floor_broad_four_of_eight_inverts_to_no_speech (test_calibration.TestMixtureCalibration.test_floor_broad_four_of_eight_inverts_to_no_speech) ... ok
+test_gate_anchor_four_of_eight_inverts_to_full_speech (test_calibration.TestMixtureCalibration.test_gate_anchor_four_of_eight_inverts_to_full_speech) ... ok
+test_inversion_outside_physical_range_is_insufficient (test_calibration.TestMixtureCalibration.test_inversion_outside_physical_range_is_insufficient) ... ok
+test_missing_own_edition_reference_marks_reel_insufficient (test_calibration.TestMixtureCalibration.test_missing_own_edition_reference_marks_reel_insufficient) ... ok
+test_mixed_edition_shift_append_lands_exactly_on_half_and_needs_native (test_calibration.TestMixtureCalibration.test_mixed_edition_shift_append_lands_exactly_on_half_and_needs_native) ... ok
+test_non_separating_edition_even_with_rates_is_insufficient (test_calibration.TestMixtureCalibration.test_non_separating_edition_even_with_rates_is_insufficient) ... ok
+test_one_uncalibrated_span_poisons_whole_reel_without_borrowing (test_calibration.TestMixtureCalibration.test_one_uncalibrated_span_poisons_whole_reel_without_borrowing) ... ok
+test_same_observed_share_diverges_under_calibration_but_legacy_agrees (test_calibration.TestMixtureCalibration.test_same_observed_share_diverges_under_calibration_but_legacy_agrees) ... ok
+test_zero_frame_reference_class_is_support_insufficient (test_calibration.TestMixtureCalibration.test_zero_frame_reference_class_is_support_insufficient) ... ok
+test_deployed_coverage_rule_fits_all_three_reels_in_budget_32 (test_calibration.TestShiftShipmentRules.test_deployed_coverage_rule_fits_all_three_reels_in_budget_32) ... ok
+test_precision_first_alternative_receipts_differ (test_calibration.TestShiftShipmentRules.test_precision_first_alternative_receipts_differ) ... ok
+test_uniformly_scaled_single_edition_support_keeps_estimate_and_bits (test_calibration.TestSupportScalingInvariance.test_uniformly_scaled_single_edition_support_keeps_estimate_and_bits) ... ok
+test_actual_audio_and_signature_are_recoverable_from_receipt (test_courier.TestCourier.test_actual_audio_and_signature_are_recoverable_from_receipt) ... ok
+test_audio_extent_is_checked_against_the_offer (test_courier.TestCourier.test_audio_extent_is_checked_against_the_offer) ... ok
+test_audited_prepared_offer_and_output_file_keep_original_source (test_courier.TestCourier.test_audited_prepared_offer_and_output_file_keep_original_source) ... ok
+test_bad_base64_and_altered_checksum_fail_before_audio_read (test_courier.TestCourier.test_bad_base64_and_altered_checksum_fail_before_audio_read) ... ok
+test_receipt_digest_does_not_allow_overriding_actual_samples_metadata (test_courier.TestCourier.test_receipt_digest_does_not_allow_overriding_actual_samples_metadata) ... ok
+test_staged_audio_is_playable_at_manifest_sample_width (test_courier.TestCourier.test_staged_audio_is_playable_at_manifest_sample_width) ... ok
+test_stored_offer_cannot_get_relabelled_under_original_authorization (test_courier.TestCourier.test_stored_offer_cannot_get_relabelled_under_original_authorization) ... ok
+test_custom_selector_must_decide_each_reel_using_eligible_offer (test_dispatch.TestDispatch.test_custom_selector_must_decide_each_reel_using_eligible_offer) ... ok
+test_deferral_remains_visible_when_no_format_fits_the_request (test_dispatch.TestDispatch.test_deferral_remains_visible_when_no_format_fits_the_request) ... ok
+test_exact_budget_exposes_deferred_reel_and_its_least_charge (test_dispatch.TestDispatch.test_exact_budget_exposes_deferred_reel_and_its_least_charge) ... ok
+test_high_observation_blocks_compact_offer_and_preserves_native (test_dispatch.TestDispatch.test_high_observation_blocks_compact_offer_and_preserves_native) ... ok
+test_invalid_load_cannot_double_spend_or_double_list_a_reel (test_dispatch.TestDispatch.test_invalid_load_cannot_double_spend_or_double_list_a_reel) ... ok
+test_native_and_listen_charges_use_actual_pcm_width (test_dispatch.TestDispatch.test_native_and_listen_charges_use_actual_pcm_width) ... ok
+test_one_reel_can_be_decided_once_and_budget_must_be_integer (test_dispatch.TestDispatch.test_one_reel_can_be_decided_once_and_budget_must_be_integer) ... ok
+test_shipping_breakdown_reconstructs_manifest_budget (test_dispatch.TestDispatch.test_shipping_breakdown_reconstructs_manifest_budget) ... ok
+test_actual_listener_output_matches_cli_extract_file (test_gateway.TestGateway.test_actual_listener_output_matches_cli_extract_file) ... ok
+test_dispatch_uses_one_charge_budget_and_returns_actual_packages (test_gateway.TestGateway.test_dispatch_uses_one_charge_budget_and_returns_actual_packages) ... ok
+test_failed_early_receipt_does_not_change_staged_status (test_gateway.TestGateway.test_failed_early_receipt_does_not_change_staged_status) ... ok
+test_local_tcp_listener_uses_same_durable_receipt (test_gateway.TestGateway.test_local_tcp_listener_uses_same_durable_receipt) ... ok
+test_media_route_compares_receipt_bytes_to_source (test_gateway.TestGateway.test_media_route_compares_receipt_bytes_to_source) ... ok
+test_path_and_method_failures_are_independent (test_gateway.TestGateway.test_path_and_method_failures_are_independent) ... ok
+test_route_discovery_names_document_and_address_requirements (test_gateway.TestGateway.test_route_discovery_names_document_and_address_requirements) ... ok
+test_attended_threshold_is_inclusive_and_empty_is_distinct (test_gauges.TestGauges.test_attended_threshold_is_inclusive_and_empty_is_distinct) ... ok
+test_counts_reject_a_positive_observation_beyond_its_support (test_gauges.TestGauges.test_counts_reject_a_positive_observation_beyond_its_support) ... ok
+test_empty_known_class_is_represented_without_division_by_zero (test_gauges.TestGauges.test_empty_known_class_is_represented_without_division_by_zero) ... ok
+test_equal_reference_rates_are_not_an_identified_detector (test_gauges.TestGauges.test_equal_reference_rates_are_not_an_identified_detector) ... ok
+test_known_speech_and_background_ratios_stay_distinct (test_gauges.TestGauges.test_known_speech_and_background_ratios_stay_distinct) ... ok
+test_probe_report_does_not_move_counts_between_editions (test_gauges.TestGauges.test_probe_report_does_not_move_counts_between_editions) ... ok
+test_reference_metric_is_invariant_to_uniform_support_scaling (test_gauges.TestGauges.test_reference_metric_is_invariant_to_uniform_support_scaling) ... ok
+test_unknown_edition_keeps_observed_count_but_no_reference (test_gauges.TestGauges.test_unknown_edition_keeps_observed_count_but_no_reference) ... ok
+test_calibration_cannot_be_silently_changed_for_a_bound_edition (test_ledger.TestLedger.test_calibration_cannot_be_silently_changed_for_a_bound_edition) ... ok
+test_closed_reel_replays_original_span_and_rejects_late_source_change (test_ledger.TestLedger.test_closed_reel_replays_original_span_and_rejects_late_source_change) ... ok
+test_cold_read_lists_staged_versions_without_counting_them_as_intake (test_ledger.TestLedger.test_cold_read_lists_staged_versions_without_counting_them_as_intake) ... ok
+test_conflicting_reference_write_rolls_back_entire_transaction (test_ledger.TestLedger.test_conflicting_reference_write_rolls_back_entire_transaction) ... ok
+test_intake_atomically_persists_actual_audio_once_across_threads (test_ledger.TestLedger.test_intake_atomically_persists_actual_audio_once_across_threads) ... ok
+test_inventory_retains_real_open_and_closed_flags (test_ledger.TestLedger.test_inventory_retains_real_open_and_closed_flags) ... ok
+test_native_and_listen_offers_cannot_both_close_one_reel (test_ledger.TestLedger.test_native_and_listen_offers_cannot_both_close_one_reel) ... ok
+test_an_entire_missing_span_reports_no_overlapping_sample_range (test_meter.TestMeter.test_an_entire_missing_span_reports_no_overlapping_sample_range) ... ok
+test_compact_audio_uses_expected_quantization_with_known_loss (test_meter.TestMeter.test_compact_audio_uses_expected_quantization_with_known_loss) ... ok
+test_distinct_rate_disables_comparison_in_source_coordinates (test_meter.TestMeter.test_distinct_rate_disables_comparison_in_source_coordinates) ... ok
+test_native_audio_matches_across_all_source_spans (test_meter.TestMeter.test_native_audio_matches_across_all_source_spans) ... ok
+test_partial_overlap_never_credits_the_unheard_frames (test_meter.TestMeter.test_partial_overlap_never_credits_the_unheard_frames) ... ok
+test_receipt_can_contain_extra_frames_without_crediting_them_to_any_span (test_meter.TestMeter.test_receipt_can_contain_extra_frames_without_crediting_them_to_any_span) ... ok
+test_substituted_frames_are_distinguished_from_expected_rounding (test_meter.TestMeter.test_substituted_frames_are_distinguished_from_expected_rounding) ... ok
+test_substitution_warning_is_distinct_from_ordinary_quantization (test_meter.TestMeter.test_substitution_warning_is_distinct_from_ordinary_quantization) ... ok
+test_zero_source_power_has_no_claimed_relative_energy (test_meter.TestMeter.test_zero_source_power_has_no_claimed_relative_energy) ... ok
+test_incomplete_audio_is_not_silently_zero_filled (test_pcm.TestPCM.test_incomplete_audio_is_not_silently_zero_filled) ... ok
+test_json_rejects_duplicate_members_and_non_json_numbers (test_pcm.TestPCM.test_json_rejects_duplicate_members_and_non_json_numbers) ... ok
+test_listen_converts_to_unsigned_eight_bit_with_all_frames (test_pcm.TestPCM.test_listen_converts_to_unsigned_eight_bit_with_all_frames) ... ok
+test_native_roundtrip_retains_signed_extreme_and_low_bits (test_pcm.TestPCM.test_native_roundtrip_retains_signed_extreme_and_low_bits) ... ok
+test_output_file_is_created_once_without_replacing_audio (test_pcm.TestPCM.test_output_file_is_created_once_without_replacing_audio) ... ok
+test_pcm_recording_card_counts_both_clips_and_silence (test_pcm.TestPCM.test_pcm_recording_card_counts_both_clips_and_silence) ... ok
+test_strict_fields_fail_invalid_type_and_out_of_range_input (test_pcm.TestPCM.test_strict_fields_fail_invalid_type_and_out_of_range_input) ... ok
+test_true_boundary_frame_count_bit_depth_and_rate_are_serializable (test_pcm.TestPCM.test_true_boundary_frame_count_bit_depth_and_rate_are_serializable) ... ok
+test_audio_extent_and_counter_are_validated_on_import (test_reels.TestReels.test_audio_extent_and_counter_are_validated_on_import) ... ok
+test_gaps_overlaps_and_foreign_reel_fail_before_joining (test_reels.TestReels.test_gaps_overlaps_and_foreign_reel_fail_before_joining) ... ok
+test_inspection_keeps_exact_duration_and_requested_prefix (test_reels.TestReels.test_inspection_keeps_exact_duration_and_requested_prefix) ... ok
+test_new_continuation_changes_scope_and_records_switch_frame (test_reels.TestReels.test_new_continuation_changes_scope_and_records_switch_frame) ... ok
+test_out_of_order_log_read_preserves_positions_and_digest (test_reels.TestReels.test_out_of_order_log_read_preserves_positions_and_digest) ... ok
+test_rate_change_has_no_implicit_resampling (test_reels.TestReels.test_rate_change_has_no_implicit_resampling) ... ok
+test_window_can_cross_source_boundary_without_duplicate_frames (test_reels.TestReels.test_window_can_cross_source_boundary_without_duplicate_frames) ... ok
+test_eight_bit_eight_frame_file_in_native_shell_cannot_form_receipt (test_shift_chain.CollectForgeryTest.test_eight_bit_eight_frame_file_in_native_shell_cannot_form_receipt) ... ok
+test_genuine_native_envelope_passes_and_ledger_readback_is_closed (test_shift_chain.CollectForgeryTest.test_genuine_native_envelope_passes_and_ledger_readback_is_closed) ... ok
+test_same_frame_count_eight_bit_payload_still_fails_native_width_check (test_shift_chain.CollectForgeryTest.test_same_frame_count_eight_bit_payload_still_fails_native_width_check) ... ok
+test_start_listen_is_playable_then_append_reopens_evidence_and_blocks_old_auth (test_shift_chain.ShiftChainTest.test_start_listen_is_playable_then_append_reopens_evidence_and_blocks_old_auth) ... ok
+test_deployed_coverage_dispatch_produces_collectible_receipts (test_shift_chain.ShiftDispatchChainTest.test_deployed_coverage_dispatch_produces_collectible_receipts) ... ok
+
+----------------------------------------------------------------------
+Ran 80 tests in 0.484s
+
+OK
+
+==================================================================
+ ReelBench real CLI + HTTP acceptance rerun
+ command: PYTHONPATH=src python3 scripts/acceptance.py
+==================================================================
+ReelBench acceptance rerun -- artifacts under /workspace/task-runs/acceptance
+
+=== A. normal shift shipment via CLI (deployed coverage rule) ===
+[PASS] anchor calibrated speech fraction is 1/1 (gate 4/8 -> all speech)
+[PASS] broad calibrated speech fraction is 0/1 (floor 4/8 -> all background)
+[PASS] spare shares broad calibration conclusion
+[PASS] old dashboard still shows the identical 1/2 share for all three
+[PASS] deployed rule is coverage-first-cheapest
+[PASS] budget 32 fully used and every reel decided
+[PASS] chosen representations are anchor native 16B + broad/spare listen 8B each
+[PASS] plan manifest bit depths are 16/8/8
+[PASS] anchor receipt records the staged native width
+[PASS] broad receipt records the staged listen width
+[PASS] spare receipt records the staged listen width
+[PASS] listener index totals 3 receipts / 24 frames / 32 PCM bytes
+[PASS] wav-out anchor yields a decodable WAV matching the receipt payload
+[PASS] check-media anchor covers every source frame with no missing span
+[PASS] anchor 16-bit receipt is sample-identical to source
+[PASS] wav-out broad yields a decodable WAV matching the receipt payload
+[PASS] check-media broad covers every source frame with no missing span
+[PASS] broad 8-bit receipt follows the declared quantization exactly
+[PASS] wav-out spare yields a decodable WAV matching the receipt payload
+[PASS] check-media spare covers every source frame with no missing span
+[PASS] spare 8-bit receipt follows the declared quantization exactly
+[PASS] ledger quick_check ok with 3 intake rows
+
+=== B. shift continuation, stale auth and collect regressions ===
+[PASS] shift-start alone calibrates to 0 speech and allows listen
+[PASS] old listen parcel is a complete 8-frame 8-bit WAV
+[PASS] shift-end append extends the reel to 16 frames
+[PASS] updated shift calibrates to exactly 1/2 speech -> native only
+[PASS] per-span attribution keeps floor 0 and gate 1 without cross-edition proof
+[PASS] old prepared listen is no longer current against the updated source
+[PASS] CLI collect of pre-append authorization is refused
+[PASS] CLI receipt absent before successful intake
+[PASS] HTTP healthz ok on reopened journal
+[PASS] HTTP inspect agrees with the reopened CLI evidence
+[PASS] HTTP prepared list flags the old parcel stale
+[PASS] HTTP collect of stale authorization returns 409 source-changed
+[PASS] HTTP stage of the updated reel yields a 16-frame 16-bit native offer
+[PASS] HTTP explicit listen on the exactly-half updated reel is refused
+[PASS] forged 8-frame 8-bit WAV under native auth is rejected on frame extent
+[PASS] frame-matched 8-bit payload under 16-bit auth is rejected on bit depth
+[PASS] no receipt exists after both forgeries
+[PASS] intake count stays zero after rejected forgeries
+[PASS] genuine full 16-bit native envelope is accepted over HTTP
+[PASS] exact envelope replay over HTTP returns the same receipt
+[PASS] HTTP closed-ledger readback returns the same receipt
+[PASS] CLI reopened readback matches the HTTP receipt
+[PASS] extracted receipt WAV is real 16-bit 16-frame audio matching the receipt
+[PASS] repeat wav-out to a new path yields byte-identical accepted WAV
+[PASS] wav-out parcel extracts the same staged WAV as the receipt
+[PASS] accepted full shift matches the complete 16-frame source exactly
+[PASS] identical span replay after close is a no-op
+[PASS] new continuation after intake is rejected by the close boundary
+[PASS] append journal integrity ok with one intake
+
+=== C. proportional gold-support scaling invariance via fresh CLI ===
+[PASS] scaled gate support leaves anchor estimate [1,1] and native-only decision
+[PASS] scaled floor support leaves broad estimate [0,1] and listen allowed
+
+=== D. precision-first alternative executed on a separate journal ===
+[PASS] alternative precision rule ships anchor+broad native and defers spare
+[PASS] alternative spends the same 32 PCM bytes but on two 16-bit receipts
+[PASS] deployed coverage instead gives three receipts at 16/8/8 bits
+[PASS] scaling run matches canonical estimates exactly
+
+57/57 acceptance checks passed
+ACCEPTANCE OK

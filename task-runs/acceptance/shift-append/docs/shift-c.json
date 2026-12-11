@@ -1,0 +1,18 @@
+{
+  "detector": "gate",
+  "name": "shift-c",
+  "positive": 0,
+  "rate": 8000,
+  "reel": "shift",
+  "samples": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "start": 16
+}

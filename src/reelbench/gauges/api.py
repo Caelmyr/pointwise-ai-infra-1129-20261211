@@ -1,4 +1,11 @@
 """Workstation probe reports and independent calibration references."""
+from .calibrate import (
+    CALIBRATED_METHOD,
+    INSUFFICIENT_METHOD,
+    SpanAttribution,
+    attribute_span,
+    calibrated_report,
+)
 from .reference import Count, Reference, pair, reference_diagnostics
 from .report import ProbeReport, Reading, observed_report, reference_scope
 

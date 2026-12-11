@@ -1,0 +1,11 @@
+{
+  "background": {
+    "frames": 56,
+    "positive": 0
+  },
+  "edition": "gate",
+  "speech": {
+    "frames": 56,
+    "positive": 28
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "authorization": "1a0292a4bb6e07a2bd9fc848dcea5ec10b4587a470ad67cceea319d5364b320d",
+  "envelope": {
+    "authorization": "1a0292a4bb6e07a2bd9fc848dcea5ec10b4587a470ad67cceea319d5364b320d",
+    "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoJ8h2GTeA==",
+    "wave_sha256": "0cfdfaf55b249442f8f5b5e38279d664200b165c3baad01afd0230743081a414"
+  },
+  "offer": {
+    "frames": 8,
+    "mode": "listen",
+    "payload_bytes": 8,
+    "rate_hz": 8000,
+    "reel": "shift",
+    "sample_width": 1,
+    "source_digest": "84d96cbedb05c0f71112faa16ac0fe3bf8243f1d3b040c27a6a8bb796446a0a8",
+    "witness": {
+      "attribution": [
+        {
+          "background_false_alarm_rate": [
+            1,
+            2
+          ],
+          "edition": "floor",
+          "frames": 8,
+          "observed_positive": 4,
+          "observed_rate": [
+            1,
+            2
+          ],
+          "reasons": [],
+          "span": "shift-a",
+          "span_speech_fraction": [
+            0,
+            1
+          ],
+          "span_speech_frames": [
+            0,
+            1
+          ],
+          "speech_detection_rate": [
+            1,
+            1
+          ],
+          "status": "calibrated"
+        }
+      ],
+      "calibration_model": {
+        "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+        "bit_depth_rule": {
+          "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+          "listen_bits": 8,
+          "native_bits": 16,
+          "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+        },
+        "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+        "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+        "kind": "edition-mixture-inversion"
+      },
+      "detectors": {
+        "floor": {
+          "background": {
+            "frames": 8,
+            "positive": 4
+          },
+          "detected_speech_fraction": [
+            1,
+            1
+          ],
+          "edition": "floor",
+          "false_alarm_fraction": [
+            1,
+            2
+          ],
+          "speech": {
+            "frames": 8,
+            "positive": 8
+          },
+          "status": "ready"
+        }
+      },
+      "evidence_status": "calibrated",
+      "half_threshold": [
+        1,
+        2
+      ],
+      "legacy_dashboard": {
+        "method": "observed-positive",
+        "native_required": true,
+        "speech_fraction": [
+          1,
+          2
+        ]
+      },
+      "method": "calibrated-mixture",
+      "native_required": false,
+      "observed": {
+        "frames": 8,
+        "positive": 4
+      },
+      "observed_by_edition": {
+        "floor": {
+          "frames": 8,
+          "positive": 4,
+          "positive_fraction": [
+            1,
+            2
+          ]
+        }
+      },
+      "reasons": [],
+      "spans": [
+        {
+          "detector": "floor",
+          "frames": 8,
+          "observed_positive": 4,
+          "span": "shift-a"
+        }
+      ],
+      "speech_fraction": [
+        0,
+        1
+      ]
+    }
+  }
+}

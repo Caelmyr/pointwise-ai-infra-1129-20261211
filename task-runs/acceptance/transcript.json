@@ -1,0 +1,3857 @@
+{
+  "alternative_precision": {
+    "chosen": [
+      {
+        "bits": 16,
+        "frames": 8,
+        "mode": "native",
+        "payload_bytes": 16,
+        "reel": "anchor",
+        "wav": "task-runs/acceptance/alternative-precision/wav/anchor-native.wav"
+      },
+      {
+        "bits": 16,
+        "frames": 8,
+        "mode": "native",
+        "payload_bytes": 16,
+        "reel": "broad",
+        "wav": "task-runs/acceptance/alternative-precision/wav/broad-native.wav"
+      }
+    ],
+    "deferred": [
+      {
+        "least_allowed_payload_bytes": 8,
+        "modes": [
+          "native",
+          "listen"
+        ],
+        "reel": "spare",
+        "would_fit_remaining_capacity": false
+      }
+    ],
+    "receipts": [
+      "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+      "b99a76a383c8ebf6cf0e50220c311c28411a9f5517a5f1c3f5c9533e2726764b"
+    ],
+    "rule": "precision-first-native",
+    "waiting": [
+      "spare"
+    ]
+  },
+  "checks": [
+    {
+      "detail": "[1, 1]",
+      "label": "anchor calibrated speech fraction is 1/1 (gate 4/8 -> all speech)",
+      "passed": true
+    },
+    {
+      "detail": "[0, 1]",
+      "label": "broad calibrated speech fraction is 0/1 (floor 4/8 -> all background)",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "spare shares broad calibration conclusion",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "old dashboard still shows the identical 1/2 share for all three",
+      "passed": true
+    },
+    {
+      "detail": "coverage-first-cheapest",
+      "label": "deployed rule is coverage-first-cheapest",
+      "passed": true
+    },
+    {
+      "detail": "{\"used_payload_bytes\": 32, \"waiting\": []}",
+      "label": "budget 32 fully used and every reel decided",
+      "passed": true
+    },
+    {
+      "detail": "[[\"anchor\", \"native\", 16], [\"broad\", \"listen\", 8], [\"spare\", \"listen\", 8]]",
+      "label": "chosen representations are anchor native 16B + broad/spare listen 8B each",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "plan manifest bit depths are 16/8/8",
+      "passed": true
+    },
+    {
+      "detail": "{\"frames\": 8, \"payload_bytes\": 16, \"payload_sha256\": \"fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215\", \"rate_hz\": 8000, \"sample_width\": 2}",
+      "label": "anchor receipt records the staged native width",
+      "passed": true
+    },
+    {
+      "detail": "{\"frames\": 8, \"payload_bytes\": 8, \"payload_sha256\": \"f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f\", \"rate_hz\": 8000, \"sample_width\": 1}",
+      "label": "broad receipt records the staged listen width",
+      "passed": true
+    },
+    {
+      "detail": "{\"frames\": 8, \"payload_bytes\": 8, \"payload_sha256\": \"d06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23\", \"rate_hz\": 8000, \"sample_width\": 1}",
+      "label": "spare receipt records the staged listen width",
+      "passed": true
+    },
+    {
+      "detail": "{\"audio_frames\": 24, \"items\": [{\"authorization\": \"1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761\", \"declared_payload_bytes\": 16, \"receipt\": \"48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5\", \"recording\": {\"frames\": 8, \"payload_bytes\": 16, \"payload_sha256\": \"fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215\", \"rate_hz\": 8000, \"sample_width\": 2}, \"reel\": \"anchor\", \"source_digest\": \"dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997\"}, {\"authorization\": \"74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48\", \"declared_payload_bytes\": 8, \"receipt\": \"54c6b2c608e636c83ac88d16b9548e73318eb8168642147c2bdd5a668b45d0e1\", \"recording\": {\"frames\": 8, \"payload_bytes\": 8, \"payload_sha256\": \"f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f\", \"rate_hz\": 8000, \"sample_width\": 1}, \"reel\": \"broad\", \"source_digest\": \"4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d\"}, {\"authorization\": \"77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032\", \"declared_payload_bytes\": 8, \"receipt\": \"6384d0506c59bb4619534175ee6d37d788e73e6e6eee2f9fcf84c83fc74bf63e\", \"recording\": {\"frames\": 8, \"payload_bytes\": 8, \"payload_sha256\": \"d06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23\", \"rate_hz\": 8000, \"sample_width\": 1}, \"reel\": \"spare\", \"source_digest\": \"0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04\"}], \"payload_bytes\": 32}",
+      "label": "listener index totals 3 receipts / 24 frames / 32 PCM bytes",
+      "passed": true
+    },
+    {
+      "detail": "{'rate_hz': 8000, 'sample_width': 2, 'frames': 8, 'payload_bytes': 16, 'payload_sha256': 'fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215'}",
+      "label": "wav-out anchor yields a decodable WAV matching the receipt payload",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "check-media anchor covers every source frame with no missing span",
+      "passed": true
+    },
+    {
+      "detail": "[\"same-recording\"]",
+      "label": "anchor 16-bit receipt is sample-identical to source",
+      "passed": true
+    },
+    {
+      "detail": "{'rate_hz': 8000, 'sample_width': 1, 'frames': 8, 'payload_bytes': 8, 'payload_sha256': 'f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f'}",
+      "label": "wav-out broad yields a decodable WAV matching the receipt payload",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "check-media broad covers every source frame with no missing span",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "broad 8-bit receipt follows the declared quantization exactly",
+      "passed": true
+    },
+    {
+      "detail": "{'rate_hz': 8000, 'sample_width': 1, 'frames': 8, 'payload_bytes': 8, 'payload_sha256': 'd06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23'}",
+      "label": "wav-out spare yields a decodable WAV matching the receipt payload",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "check-media spare covers every source frame with no missing span",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "spare 8-bit receipt follows the declared quantization exactly",
+      "passed": true
+    },
+    {
+      "detail": "{\"integrity\": \"ok\", \"records\": {\"intake\": 3, \"references_by_edition\": 2, \"spans\": 3, \"staging\": 3}}",
+      "label": "ledger quick_check ok with 3 intake rows",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "shift-start alone calibrates to 0 speech and allows listen",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "old listen parcel is a complete 8-frame 8-bit WAV",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "shift-end append extends the reel to 16 frames",
+      "passed": true
+    },
+    {
+      "detail": "[1, 2]",
+      "label": "updated shift calibrates to exactly 1/2 speech -> native only",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "per-span attribution keeps floor 0 and gate 1 without cross-edition proof",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "old prepared listen is no longer current against the updated source",
+      "passed": true
+    },
+    {
+      "detail": "expected 'source spans have changed' in {\"error\": \"source spans have changed since the offer was staged\"}",
+      "label": "CLI collect of pre-append authorization is refused",
+      "passed": true
+    },
+    {
+      "detail": "expected 'no receipt' in {\"error\": \"the listener has no receipt for this reel\"}",
+      "label": "CLI receipt absent before successful intake",
+      "passed": true
+    },
+    {
+      "detail": "{\"journal_mode\": \"wal\", \"received\": 0, \"schema_version\": 1, \"staged\": 1, \"status\": \"ok\"}",
+      "label": "HTTP healthz ok on reopened journal",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "HTTP inspect agrees with the reopened CLI evidence",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "HTTP prepared list flags the old parcel stale",
+      "passed": true
+    },
+    {
+      "detail": "409 {'error': 'source spans have changed since the offer was staged'}",
+      "label": "HTTP collect of stale authorization returns 409 source-changed",
+      "passed": true
+    },
+    {
+      "detail": "200 None",
+      "label": "HTTP stage of the updated reel yields a 16-frame 16-bit native offer",
+      "passed": true
+    },
+    {
+      "detail": "409 {'error': 'the current witness requires native precision'}",
+      "label": "HTTP explicit listen on the exactly-half updated reel is refused",
+      "passed": true
+    },
+    {
+      "detail": "409 {'error': 'received media extent differs from the offer'}",
+      "label": "forged 8-frame 8-bit WAV under native auth is rejected on frame extent",
+      "passed": true
+    },
+    {
+      "detail": "409 {'error': 'received WAV bit depth is 8-bit but the native authorization requires 16-bit'}",
+      "label": "frame-matched 8-bit payload under 16-bit auth is rejected on bit depth",
+      "passed": true
+    },
+    {
+      "detail": "404 {'error': 'the listener has no receipt for this reel'}",
+      "label": "no receipt exists after both forgeries",
+      "passed": true
+    },
+    {
+      "detail": "{\"journal_mode\": \"wal\", \"received\": 0, \"schema_version\": 1, \"staged\": 2, \"status\": \"ok\"}",
+      "label": "intake count stays zero after rejected forgeries",
+      "passed": true
+    },
+    {
+      "detail": "200 {'authorization': '017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07', 'declared_mode': 'native', 'envelope': {'authorization': '017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07', 'wav_base64': 'UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAABnAA7+0wIB/PsHXuGJE4n4CAfY9UAG+f8PAEsDu+D3AQ==', 'wave_sha256': '3b55c783c72e2a1e4c547106dbe9b37a08cc979b4ad96a7a79736195782db064'}, 'receipt': '1b33d89443a27895390f9d33a49dfac517d17aadc47b85d3b97051f62424a611', 'recording': {'frames': 16, 'payload_bytes': 32, 'payload_sha256': '02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42', 'rate_hz': 8000, 'sample_width': 2}, 'reel': 'shift', 'source_digest': '40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd'}",
+      "label": "genuine full 16-bit native envelope is accepted over HTTP",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "exact envelope replay over HTTP returns the same receipt",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "HTTP closed-ledger readback returns the same receipt",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "CLI reopened readback matches the HTTP receipt",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "extracted receipt WAV is real 16-bit 16-frame audio matching the receipt",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "repeat wav-out to a new path yields byte-identical accepted WAV",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "wav-out parcel extracts the same staged WAV as the receipt",
+      "passed": true
+    },
+    {
+      "detail": "[\"same-recording\"]",
+      "label": "accepted full shift matches the complete 16-frame source exactly",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "identical span replay after close is a no-op",
+      "passed": true
+    },
+    {
+      "detail": "expected 'already closed' in {\"error\": \"the listener already closed this reel\"}",
+      "label": "new continuation after intake is rejected by the close boundary",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "append journal integrity ok with one intake",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "scaled gate support leaves anchor estimate [1,1] and native-only decision",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "scaled floor support leaves broad estimate [0,1] and listen allowed",
+      "passed": true
+    },
+    {
+      "detail": "[{\"reel\": \"anchor\", \"mode\": \"native\", \"bits\": 16, \"frames\": 8, \"payload_bytes\": 16, \"wav\": \"task-runs/acceptance/alternative-precision/wav/anchor-native.wav\"}, {\"reel\": \"broad\", \"mode\": \"native\", \"bits\": 16, \"frames\": 8, \"payload_bytes\": 16, \"wav\": \"task-runs/acceptance/alternative-precision/wav/broad-native.wav\"}]",
+      "label": "alternative precision rule ships anchor+broad native and defers spare",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "alternative spends the same 32 PCM bytes but on two 16-bit receipts",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "label": "deployed coverage instead gives three receipts at 16/8/8 bits",
+      "passed": true
+    },
+    {
+      "detail": "{\"anchor\": [1, 1], \"broad\": [0, 1]}",
+      "label": "scaling run matches canonical estimates exactly",
+      "passed": true
+    }
+  ],
+  "events": [
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "calibrate",
+        "/workspace/examples/floor.json"
+      ],
+      "kind": "cli",
+      "label": "calibrate floor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 8,
+          "positive": 4
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          1
+        ],
+        "edition": "floor",
+        "false_alarm_fraction": [
+          1,
+          2
+        ],
+        "speech": {
+          "frames": 8,
+          "positive": 8
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "calibrate",
+        "/workspace/examples/gate.json"
+      ],
+      "kind": "cli",
+      "label": "calibrate gate",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 8,
+          "positive": 0
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          2
+        ],
+        "edition": "gate",
+        "false_alarm_fraction": [
+          0,
+          1
+        ],
+        "speech": {
+          "frames": 8,
+          "positive": 4
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "append",
+        "/workspace/examples/anchor.json"
+      ],
+      "kind": "cli",
+      "label": "append anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "anchor",
+        "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+        "spans": [
+          {
+            "detector": "gate",
+            "end": 8,
+            "name": "anchor-a",
+            "positive": 4,
+            "source_digest": "25b2bd588eb2053811b62b8df993989ff734ae9813a3d4c8a336ec4aa1fc7b75",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "append",
+        "/workspace/examples/broad.json"
+      ],
+      "kind": "cli",
+      "label": "append broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "broad",
+        "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "broad-a",
+            "positive": 4,
+            "source_digest": "339a8e2dcbd28c983b7509c7d2f95572c7c5a69fd23bd77d73bb6085ee5dc536",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "append",
+        "/workspace/examples/spare.json"
+      ],
+      "kind": "cli",
+      "label": "append spare",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "spare",
+        "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "spare-a",
+            "positive": 4,
+            "source_digest": "e5712351bcf8f0f5a57bdad02664c3deea7eb456ce340245def4c158ec9e17c3",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "inspect",
+        "anchor"
+      ],
+      "kind": "cli",
+      "label": "inspect anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "gate"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 5001,
+          "minimum": -7842,
+          "zero_count": 0
+        },
+        "peak": 7842,
+        "rate_hz": 8000,
+        "reel": "anchor",
+        "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+        "spans": [
+          {
+            "detector": "gate",
+            "end": 8,
+            "name": "anchor-a",
+            "positive": 4,
+            "source_digest": "25b2bd588eb2053811b62b8df993989ff734ae9813a3d4c8a336ec4aa1fc7b75",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                0,
+                1
+              ],
+              "edition": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "anchor-a",
+              "span_speech_fraction": [
+                1,
+                1
+              ],
+              "span_speech_frames": [
+                8,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                2
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "gate": {
+              "background": {
+                "frames": 8,
+                "positive": 0
+              },
+              "detected_speech_fraction": [
+                1,
+                2
+              ],
+              "edition": "gate",
+              "false_alarm_fraction": [
+                0,
+                1
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 4
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": true,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "gate": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "anchor-a"
+            }
+          ],
+          "speech_fraction": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "inspect",
+        "broad"
+      ],
+      "kind": "cli",
+      "label": "inspect broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "floor"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 5001,
+          "minimum": -7842,
+          "zero_count": 0
+        },
+        "peak": 7842,
+        "rate_hz": 8000,
+        "reel": "broad",
+        "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "broad-a",
+            "positive": 4,
+            "source_digest": "339a8e2dcbd28c983b7509c7d2f95572c7c5a69fd23bd77d73bb6085ee5dc536",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                1,
+                2
+              ],
+              "edition": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "broad-a",
+              "span_speech_fraction": [
+                0,
+                1
+              ],
+              "span_speech_frames": [
+                0,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                1
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "floor": {
+              "background": {
+                "frames": 8,
+                "positive": 4
+              },
+              "detected_speech_fraction": [
+                1,
+                1
+              ],
+              "edition": "floor",
+              "false_alarm_fraction": [
+                1,
+                2
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 8
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": false,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "floor": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "broad-a"
+            }
+          ],
+          "speech_fraction": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "inspect",
+        "spare"
+      ],
+      "kind": "cli",
+      "label": "inspect spare",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "floor"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 2777,
+          "minimum": -1166,
+          "zero_count": 0
+        },
+        "peak": 2777,
+        "rate_hz": 8000,
+        "reel": "spare",
+        "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "spare-a",
+            "positive": 4,
+            "source_digest": "e5712351bcf8f0f5a57bdad02664c3deea7eb456ce340245def4c158ec9e17c3",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                1,
+                2
+              ],
+              "edition": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "spare-a",
+              "span_speech_fraction": [
+                0,
+                1
+              ],
+              "span_speech_frames": [
+                0,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                1
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "floor": {
+              "background": {
+                "frames": 8,
+                "positive": 4
+              },
+              "detected_speech_fraction": [
+                1,
+                1
+              ],
+              "edition": "floor",
+              "false_alarm_fraction": [
+                1,
+                2
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 8
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": false,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "floor": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "spare-a"
+            }
+          ],
+          "speech_fraction": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "dispatch",
+        "/workspace/examples/shift-dispatch.json"
+      ],
+      "kind": "cli",
+      "label": "dispatch shift-dispatch budget 32",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "parcels": [
+          {
+            "authorization": "1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761",
+            "envelope": {
+              "authorization": "1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761",
+              "wav_base64": "UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAABnAA7+0wIB/PsHXuGJE4n4",
+              "wave_sha256": "f5fe773767603ceb1da599cd96a290e87965aaec94320bbe34ad0ef5b30ea815"
+            },
+            "offer": {
+              "frames": 8,
+              "mode": "native",
+              "payload_bytes": 16,
+              "rate_hz": 8000,
+              "reel": "anchor",
+              "sample_width": 2,
+              "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      0,
+                      1
+                    ],
+                    "edition": "gate",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "anchor-a",
+                    "span_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      8,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      2
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "gate": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 0
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      2
+                    ],
+                    "edition": "gate",
+                    "false_alarm_fraction": [
+                      0,
+                      1
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": true,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "gate": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "gate",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "anchor-a"
+                  }
+                ],
+                "speech_fraction": [
+                  1,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "authorization": "74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48",
+            "envelope": {
+              "authorization": "74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48",
+              "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoJ8h2GTeA==",
+              "wave_sha256": "0cfdfaf55b249442f8f5b5e38279d664200b165c3baad01afd0230743081a414"
+            },
+            "offer": {
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "broad",
+              "sample_width": 1,
+              "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      1,
+                      2
+                    ],
+                    "edition": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "broad-a",
+                    "span_speech_fraction": [
+                      0,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      0,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      1
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "floor": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "edition": "floor",
+                    "false_alarm_fraction": [
+                      1,
+                      2
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 8
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": false,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "floor": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "broad-a"
+                  }
+                ],
+                "speech_fraction": [
+                  0,
+                  1
+                ]
+              }
+            }
+          },
+          {
+            "authorization": "77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032",
+            "envelope": {
+              "authorization": "77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032",
+              "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoN7gIqDfg==",
+              "wave_sha256": "713e53446aabf811cb8bee281e3c243aad5f7026c35ec220f7e9e8ca4e35e6e1"
+            },
+            "offer": {
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "spare",
+              "sample_width": 1,
+              "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      1,
+                      2
+                    ],
+                    "edition": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "spare-a",
+                    "span_speech_fraction": [
+                      0,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      0,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      1
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "floor": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "edition": "floor",
+                    "false_alarm_fraction": [
+                      1,
+                      2
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 8
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": false,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "floor": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "spare-a"
+                  }
+                ],
+                "speech_fraction": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        ],
+        "plan": {
+          "available_payload_bytes": {
+            "anchor": {
+              "native": 16
+            },
+            "broad": {
+              "listen": 8,
+              "native": 16
+            },
+            "spare": {
+              "listen": 8,
+              "native": 16
+            }
+          },
+          "budget": 32,
+          "chosen": [
+            {
+              "frames": 8,
+              "mode": "native",
+              "payload_bytes": 16,
+              "rate_hz": 8000,
+              "reel": "anchor",
+              "sample_width": 2,
+              "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      0,
+                      1
+                    ],
+                    "edition": "gate",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "anchor-a",
+                    "span_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      8,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      2
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "gate": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 0
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      2
+                    ],
+                    "edition": "gate",
+                    "false_alarm_fraction": [
+                      0,
+                      1
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": true,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "gate": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "gate",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "anchor-a"
+                  }
+                ],
+                "speech_fraction": [
+                  1,
+                  1
+                ]
+              }
+            },
+            {
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "broad",
+              "sample_width": 1,
+              "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      1,
+                      2
+                    ],
+                    "edition": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "broad-a",
+                    "span_speech_fraction": [
+                      0,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      0,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      1
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "floor": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "edition": "floor",
+                    "false_alarm_fraction": [
+                      1,
+                      2
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 8
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": false,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "floor": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "broad-a"
+                  }
+                ],
+                "speech_fraction": [
+                  0,
+                  1
+                ]
+              }
+            },
+            {
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "spare",
+              "sample_width": 1,
+              "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04",
+              "witness": {
+                "attribution": [
+                  {
+                    "background_false_alarm_rate": [
+                      1,
+                      2
+                    ],
+                    "edition": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "observed_rate": [
+                      1,
+                      2
+                    ],
+                    "reasons": [],
+                    "span": "spare-a",
+                    "span_speech_fraction": [
+                      0,
+                      1
+                    ],
+                    "span_speech_frames": [
+                      0,
+                      1
+                    ],
+                    "speech_detection_rate": [
+                      1,
+                      1
+                    ],
+                    "status": "calibrated"
+                  }
+                ],
+                "calibration_model": {
+                  "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+                  "bit_depth_rule": {
+                    "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                    "listen_bits": 8,
+                    "native_bits": 16,
+                    "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+                  },
+                  "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+                  "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+                  "kind": "edition-mixture-inversion"
+                },
+                "detectors": {
+                  "floor": {
+                    "background": {
+                      "frames": 8,
+                      "positive": 4
+                    },
+                    "detected_speech_fraction": [
+                      1,
+                      1
+                    ],
+                    "edition": "floor",
+                    "false_alarm_fraction": [
+                      1,
+                      2
+                    ],
+                    "speech": {
+                      "frames": 8,
+                      "positive": 8
+                    },
+                    "status": "ready"
+                  }
+                },
+                "evidence_status": "calibrated",
+                "half_threshold": [
+                  1,
+                  2
+                ],
+                "legacy_dashboard": {
+                  "method": "observed-positive",
+                  "native_required": true,
+                  "speech_fraction": [
+                    1,
+                    2
+                  ]
+                },
+                "method": "calibrated-mixture",
+                "native_required": false,
+                "observed": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "observed_by_edition": {
+                  "floor": {
+                    "frames": 8,
+                    "positive": 4,
+                    "positive_fraction": [
+                      1,
+                      2
+                    ]
+                  }
+                },
+                "reasons": [],
+                "spans": [
+                  {
+                    "detector": "floor",
+                    "frames": 8,
+                    "observed_positive": 4,
+                    "span": "spare-a"
+                  }
+                ],
+                "speech_fraction": [
+                  0,
+                  1
+                ]
+              }
+            }
+          ],
+          "deferred_reels": [],
+          "free_payload_bytes": 0,
+          "input_order": [
+            "anchor",
+            "broad",
+            "spare"
+          ],
+          "manifest": [
+            {
+              "bits_per_sample": 16,
+              "frames": 8,
+              "mode": "native",
+              "payload_bytes": 16,
+              "rate_hz": 8000,
+              "reel": "anchor"
+            },
+            {
+              "bits_per_sample": 8,
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "broad"
+            },
+            {
+              "bits_per_sample": 8,
+              "frames": 8,
+              "mode": "listen",
+              "payload_bytes": 8,
+              "rate_hz": 8000,
+              "reel": "spare"
+            }
+          ],
+          "rule": "coverage-first-cheapest",
+          "rule_description": "every requested reel is decided in request order; the selector uses the eligible representation with the smallest PCM charge and defers a reel whose charge exceeds the remaining budget",
+          "used_payload_bytes": 32,
+          "waiting": []
+        },
+        "shipping": {
+          "by_mode": {
+            "listen": 2,
+            "native": 1
+          },
+          "parcel_count": 3,
+          "payload_bytes": 32
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "collect",
+        "/workspace/task-runs/acceptance/shift-dispatch/envelopes/anchor.native.envelope.json"
+      ],
+      "kind": "cli",
+      "label": "collect anchor native",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "authorization": "1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761",
+        "declared_mode": "native",
+        "envelope": {
+          "authorization": "1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761",
+          "wav_base64": "UklGRjQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YRAAAABnAA7+0wIB/PsHXuGJE4n4",
+          "wave_sha256": "f5fe773767603ceb1da599cd96a290e87965aaec94320bbe34ad0ef5b30ea815"
+        },
+        "receipt": "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+        "recording": {
+          "frames": 8,
+          "payload_bytes": 16,
+          "payload_sha256": "fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215",
+          "rate_hz": 8000,
+          "sample_width": 2
+        },
+        "reel": "anchor",
+        "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "collect",
+        "/workspace/task-runs/acceptance/shift-dispatch/envelopes/broad.listen.envelope.json"
+      ],
+      "kind": "cli",
+      "label": "collect broad listen",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "authorization": "74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48",
+        "declared_mode": "listen",
+        "envelope": {
+          "authorization": "74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48",
+          "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoJ8h2GTeA==",
+          "wave_sha256": "0cfdfaf55b249442f8f5b5e38279d664200b165c3baad01afd0230743081a414"
+        },
+        "receipt": "54c6b2c608e636c83ac88d16b9548e73318eb8168642147c2bdd5a668b45d0e1",
+        "recording": {
+          "frames": 8,
+          "payload_bytes": 8,
+          "payload_sha256": "f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f",
+          "rate_hz": 8000,
+          "sample_width": 1
+        },
+        "reel": "broad",
+        "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "collect",
+        "/workspace/task-runs/acceptance/shift-dispatch/envelopes/spare.listen.envelope.json"
+      ],
+      "kind": "cli",
+      "label": "collect spare listen",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "authorization": "77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032",
+        "declared_mode": "listen",
+        "envelope": {
+          "authorization": "77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032",
+          "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoN7gIqDfg==",
+          "wave_sha256": "713e53446aabf811cb8bee281e3c243aad5f7026c35ec220f7e9e8ca4e35e6e1"
+        },
+        "receipt": "6384d0506c59bb4619534175ee6d37d788e73e6e6eee2f9fcf84c83fc74bf63e",
+        "recording": {
+          "frames": 8,
+          "payload_bytes": 8,
+          "payload_sha256": "d06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23",
+          "rate_hz": 8000,
+          "sample_width": 1
+        },
+        "reel": "spare",
+        "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "receipts"
+      ],
+      "kind": "cli",
+      "label": "receipts index",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "audio_frames": 24,
+        "items": [
+          {
+            "authorization": "1fdb913aab3a31ebc924bdce7cf5c8a1c051c9439e2278a985df2ed564cc9761",
+            "declared_payload_bytes": 16,
+            "receipt": "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+            "recording": {
+              "frames": 8,
+              "payload_bytes": 16,
+              "payload_sha256": "fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215",
+              "rate_hz": 8000,
+              "sample_width": 2
+            },
+            "reel": "anchor",
+            "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997"
+          },
+          {
+            "authorization": "74ea8caa6a5d234ef89b5d9282f6cf55695a66ca7187c31fbeff058428e60e48",
+            "declared_payload_bytes": 8,
+            "receipt": "54c6b2c608e636c83ac88d16b9548e73318eb8168642147c2bdd5a668b45d0e1",
+            "recording": {
+              "frames": 8,
+              "payload_bytes": 8,
+              "payload_sha256": "f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f",
+              "rate_hz": 8000,
+              "sample_width": 1
+            },
+            "reel": "broad",
+            "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d"
+          },
+          {
+            "authorization": "77d3af1b1153f9025e5796513fb525938568dc14818c9eeae94c6569c8285032",
+            "declared_payload_bytes": 8,
+            "receipt": "6384d0506c59bb4619534175ee6d37d788e73e6e6eee2f9fcf84c83fc74bf63e",
+            "recording": {
+              "frames": 8,
+              "payload_bytes": 8,
+              "payload_sha256": "d06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23",
+              "rate_hz": 8000,
+              "sample_width": 1
+            },
+            "reel": "spare",
+            "source_digest": "0da89d597dba7bb93203ffc7e5df213ce3a275075a9f9e9534cc9c7aec30df04"
+          }
+        ],
+        "payload_bytes": 32
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "wav-out",
+        "receipt",
+        "anchor",
+        "/workspace/task-runs/acceptance/shift-dispatch/wav/anchor-receipt.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out receipt anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 60,
+        "path": "/workspace/task-runs/acceptance/shift-dispatch/wav/anchor-receipt.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 8,
+          "payload_bytes": 16,
+          "payload_sha256": "fb8916d9a1d3f06d806f4e2434a7e7b8021bc9995b38a1383bf8aae4ca3de215",
+          "peak": 7842,
+          "range": {
+            "negative": 4,
+            "positive": 4,
+            "zero": 0
+          },
+          "rate_hz": 8000,
+          "sample_width": 2
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "check-media",
+        "anchor"
+      ],
+      "kind": "cli",
+      "label": "check-media anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "findings": [
+          "same-recording"
+        ],
+        "incomplete_spans": [],
+        "missing_source_frames": 0,
+        "quantization": {
+          "deviations_from_encode": 0,
+          "first_deviation": null,
+          "format_bits": 16,
+          "largest_deviation_run": 0
+        },
+        "receipt": "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+        "received_frames": 8,
+        "received_rate_hz": 8000,
+        "received_width": 2,
+        "reel": "anchor",
+        "same_rate": true,
+        "same_samples": true,
+        "samples": {
+          "changed_frames": 0,
+          "compared_frames": 8,
+          "error_to_source_energy": [
+            0,
+            1
+          ],
+          "max_abs_error": 0,
+          "mean_square_error": [
+            0,
+            1
+          ],
+          "signed_bias": [
+            0,
+            1
+          ]
+        },
+        "source_frames": 8,
+        "source_rate_hz": 8000,
+        "source_spans": [
+          {
+            "detector": "gate",
+            "differences": {
+              "changed_frames": 0,
+              "compared_frames": 8,
+              "error_to_source_energy": [
+                0,
+                1
+              ],
+              "max_abs_error": 0,
+              "mean_square_error": [
+                0,
+                1
+              ],
+              "signed_bias": [
+                0,
+                1
+              ]
+            },
+            "intake": {
+              "compared_frames": 8,
+              "end_frame": 8,
+              "missing_frames": 0,
+              "start_frame": 0
+            },
+            "source_end": 8,
+            "source_start": 0,
+            "span": "anchor-a"
+          }
+        ],
+        "unmatched_received_frames": 0
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "wav-out",
+        "receipt",
+        "broad",
+        "/workspace/task-runs/acceptance/shift-dispatch/wav/broad-receipt.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out receipt broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 52,
+        "path": "/workspace/task-runs/acceptance/shift-dispatch/wav/broad-receipt.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 8,
+          "payload_bytes": 8,
+          "payload_sha256": "f1f638dc7d1586fcc5a995a8a28e48399089f87910636265c9f71ea59877491f",
+          "peak": 7936,
+          "range": {
+            "negative": 4,
+            "positive": 3,
+            "zero": 1
+          },
+          "rate_hz": 8000,
+          "sample_width": 1
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "check-media",
+        "broad"
+      ],
+      "kind": "cli",
+      "label": "check-media broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "findings": [
+          "sample-values-changed"
+        ],
+        "incomplete_spans": [],
+        "missing_source_frames": 0,
+        "quantization": {
+          "deviations_from_encode": 0,
+          "first_deviation": null,
+          "format_bits": 8,
+          "largest_deviation_run": 0
+        },
+        "receipt": "54c6b2c608e636c83ac88d16b9548e73318eb8168642147c2bdd5a668b45d0e1",
+        "received_frames": 8,
+        "received_rate_hz": 8000,
+        "received_width": 1,
+        "reel": "broad",
+        "same_rate": true,
+        "same_samples": false,
+        "samples": {
+          "changed_frames": 8,
+          "compared_frames": 8,
+          "error_to_source_energy": [
+            82351,
+            48080303
+          ],
+          "max_abs_error": 251,
+          "mean_square_error": [
+            82351,
+            4
+          ],
+          "signed_bias": [
+            -237,
+            2
+          ]
+        },
+        "source_frames": 8,
+        "source_rate_hz": 8000,
+        "source_spans": [
+          {
+            "detector": "floor",
+            "differences": {
+              "changed_frames": 8,
+              "compared_frames": 8,
+              "error_to_source_energy": [
+                82351,
+                48080303
+              ],
+              "max_abs_error": 251,
+              "mean_square_error": [
+                82351,
+                4
+              ],
+              "signed_bias": [
+                -237,
+                2
+              ]
+            },
+            "intake": {
+              "compared_frames": 8,
+              "end_frame": 8,
+              "missing_frames": 0,
+              "start_frame": 0
+            },
+            "source_end": 8,
+            "source_start": 0,
+            "span": "broad-a"
+          }
+        ],
+        "unmatched_received_frames": 0
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "wav-out",
+        "receipt",
+        "spare",
+        "/workspace/task-runs/acceptance/shift-dispatch/wav/spare-receipt.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out receipt spare",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 52,
+        "path": "/workspace/task-runs/acceptance/shift-dispatch/wav/spare-receipt.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 8,
+          "payload_bytes": 8,
+          "payload_sha256": "d06ac0de3a855c4b5ae8811155dce159c769dc09edd14edfd8d2f7e2deea8e23",
+          "peak": 2560,
+          "range": {
+            "negative": 3,
+            "positive": 3,
+            "zero": 2
+          },
+          "rate_hz": 8000,
+          "sample_width": 1
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "check-media",
+        "spare"
+      ],
+      "kind": "cli",
+      "label": "check-media spare",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "findings": [
+          "sample-values-changed"
+        ],
+        "incomplete_spans": [],
+        "missing_source_frames": 0,
+        "quantization": {
+          "deviations_from_encode": 0,
+          "first_deviation": null,
+          "format_bits": 8,
+          "largest_deviation_run": 0
+        },
+        "receipt": "6384d0506c59bb4619534175ee6d37d788e73e6e6eee2f9fcf84c83fc74bf63e",
+        "received_frames": 8,
+        "received_rate_hz": 8000,
+        "received_width": 1,
+        "reel": "spare",
+        "same_rate": true,
+        "same_samples": false,
+        "samples": {
+          "changed_frames": 8,
+          "compared_frames": 8,
+          "error_to_source_energy": [
+            52583,
+            2817383
+          ],
+          "max_abs_error": 217,
+          "mean_square_error": [
+            52583,
+            2
+          ],
+          "signed_bias": [
+            -143,
+            1
+          ]
+        },
+        "source_frames": 8,
+        "source_rate_hz": 8000,
+        "source_spans": [
+          {
+            "detector": "floor",
+            "differences": {
+              "changed_frames": 8,
+              "compared_frames": 8,
+              "error_to_source_energy": [
+                52583,
+                2817383
+              ],
+              "max_abs_error": 217,
+              "mean_square_error": [
+                52583,
+                2
+              ],
+              "signed_bias": [
+                -143,
+                1
+              ]
+            },
+            "intake": {
+              "compared_frames": 8,
+              "end_frame": 8,
+              "missing_frames": 0,
+              "start_frame": 0
+            },
+            "source_end": 8,
+            "source_start": 0,
+            "span": "spare-a"
+          }
+        ],
+        "unmatched_received_frames": 0
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-dispatch/shop.sqlite3",
+        "integrity"
+      ],
+      "kind": "cli",
+      "label": "integrity",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "integrity": "ok",
+        "records": {
+          "intake": 3,
+          "references_by_edition": 2,
+          "spans": 3,
+          "staging": 3
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "calibrate",
+        "/workspace/examples/floor.json"
+      ],
+      "kind": "cli",
+      "label": "append: calibrate floor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 8,
+          "positive": 4
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          1
+        ],
+        "edition": "floor",
+        "false_alarm_fraction": [
+          1,
+          2
+        ],
+        "speech": {
+          "frames": 8,
+          "positive": 8
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "calibrate",
+        "/workspace/examples/gate.json"
+      ],
+      "kind": "cli",
+      "label": "append: calibrate gate",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 8,
+          "positive": 0
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          2
+        ],
+        "edition": "gate",
+        "false_alarm_fraction": [
+          0,
+          1
+        ],
+        "speech": {
+          "frames": 8,
+          "positive": 4
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "append",
+        "/workspace/examples/shift-start.json"
+      ],
+      "kind": "cli",
+      "label": "append shift-start",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "shift",
+        "source_digest": "84d96cbedb05c0f71112faa16ac0fe3bf8243f1d3b040c27a6a8bb796446a0a8",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "shift-a",
+            "positive": 4,
+            "source_digest": "514ce32a666f37cf921c820d5245a2e6277f5f2424ef912a8c7e689f07abe808",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "inspect",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "inspect shift-start",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "floor"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 5001,
+          "minimum": -7842,
+          "zero_count": 0
+        },
+        "peak": 7842,
+        "rate_hz": 8000,
+        "reel": "shift",
+        "source_digest": "84d96cbedb05c0f71112faa16ac0fe3bf8243f1d3b040c27a6a8bb796446a0a8",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "shift-a",
+            "positive": 4,
+            "source_digest": "514ce32a666f37cf921c820d5245a2e6277f5f2424ef912a8c7e689f07abe808",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                1,
+                2
+              ],
+              "edition": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "shift-a",
+              "span_speech_fraction": [
+                0,
+                1
+              ],
+              "span_speech_frames": [
+                0,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                1
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "floor": {
+              "background": {
+                "frames": 8,
+                "positive": 4
+              },
+              "detected_speech_fraction": [
+                1,
+                1
+              ],
+              "edition": "floor",
+              "false_alarm_fraction": [
+                1,
+                2
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 8
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": false,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "floor": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "shift-a"
+            }
+          ],
+          "speech_fraction": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "stage",
+        "shift",
+        "/workspace/examples/listen.json"
+      ],
+      "kind": "cli",
+      "label": "stage usable listen for shift-start",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "authorization": "1a0292a4bb6e07a2bd9fc848dcea5ec10b4587a470ad67cceea319d5364b320d",
+        "envelope": {
+          "authorization": "1a0292a4bb6e07a2bd9fc848dcea5ec10b4587a470ad67cceea319d5364b320d",
+          "wav_base64": "UklGRiwAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQgAAACAfoJ8h2GTeA==",
+          "wave_sha256": "0cfdfaf55b249442f8f5b5e38279d664200b165c3baad01afd0230743081a414"
+        },
+        "offer": {
+          "frames": 8,
+          "mode": "listen",
+          "payload_bytes": 8,
+          "rate_hz": 8000,
+          "reel": "shift",
+          "sample_width": 1,
+          "source_digest": "84d96cbedb05c0f71112faa16ac0fe3bf8243f1d3b040c27a6a8bb796446a0a8",
+          "witness": {
+            "attribution": [
+              {
+                "background_false_alarm_rate": [
+                  1,
+                  2
+                ],
+                "edition": "floor",
+                "frames": 8,
+                "observed_positive": 4,
+                "observed_rate": [
+                  1,
+                  2
+                ],
+                "reasons": [],
+                "span": "shift-a",
+                "span_speech_fraction": [
+                  0,
+                  1
+                ],
+                "span_speech_frames": [
+                  0,
+                  1
+                ],
+                "speech_detection_rate": [
+                  1,
+                  1
+                ],
+                "status": "calibrated"
+              }
+            ],
+            "calibration_model": {
+              "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+              "bit_depth_rule": {
+                "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+                "listen_bits": 8,
+                "native_bits": 16,
+                "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+              },
+              "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+              "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+              "kind": "edition-mixture-inversion"
+            },
+            "detectors": {
+              "floor": {
+                "background": {
+                  "frames": 8,
+                  "positive": 4
+                },
+                "detected_speech_fraction": [
+                  1,
+                  1
+                ],
+                "edition": "floor",
+                "false_alarm_fraction": [
+                  1,
+                  2
+                ],
+                "speech": {
+                  "frames": 8,
+                  "positive": 8
+                },
+                "status": "ready"
+              }
+            },
+            "evidence_status": "calibrated",
+            "half_threshold": [
+              1,
+              2
+            ],
+            "legacy_dashboard": {
+              "method": "observed-positive",
+              "native_required": true,
+              "speech_fraction": [
+                1,
+                2
+              ]
+            },
+            "method": "calibrated-mixture",
+            "native_required": false,
+            "observed": {
+              "frames": 8,
+              "positive": 4
+            },
+            "observed_by_edition": {
+              "floor": {
+                "frames": 8,
+                "positive": 4,
+                "positive_fraction": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "reasons": [],
+            "spans": [
+              {
+                "detector": "floor",
+                "frames": 8,
+                "observed_positive": 4,
+                "span": "shift-a"
+              }
+            ],
+            "speech_fraction": [
+              0,
+              1
+            ]
+          }
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "append",
+        "/workspace/examples/shift-end.json"
+      ],
+      "kind": "cli",
+      "label": "append legal adjacent shift-end",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 16,
+        "rate_hz": 8000,
+        "reel": "shift",
+        "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "shift-a",
+            "positive": 4,
+            "source_digest": "514ce32a666f37cf921c820d5245a2e6277f5f2424ef912a8c7e689f07abe808",
+            "start": 0
+          },
+          {
+            "detector": "gate",
+            "end": 16,
+            "name": "shift-b",
+            "positive": 4,
+            "source_digest": "e3f0b354d56c26b6019775ae9643dbdd420168d8b31893514fbccabda3effac3",
+            "start": 8
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "inspect",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "reopen inspect shift",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [
+            {
+              "frame": 8,
+              "next_edition": "gate",
+              "prev_edition": "floor"
+            }
+          ],
+          "source_spans": 2
+        },
+        "detector_editions": [
+          "floor",
+          "gate"
+        ],
+        "duration_seconds": {
+          "denominator": 500,
+          "numerator": 1
+        },
+        "frames": 16,
+        "opening_frames": {
+          "end_frame": 16,
+          "maximum": 5001,
+          "minimum": -8005,
+          "zero_count": 0
+        },
+        "peak": 8005,
+        "rate_hz": 8000,
+        "reel": "shift",
+        "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "shift-a",
+            "positive": 4,
+            "source_digest": "514ce32a666f37cf921c820d5245a2e6277f5f2424ef912a8c7e689f07abe808",
+            "start": 0
+          },
+          {
+            "detector": "gate",
+            "end": 16,
+            "name": "shift-b",
+            "positive": 4,
+            "source_digest": "e3f0b354d56c26b6019775ae9643dbdd420168d8b31893514fbccabda3effac3",
+            "start": 8
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                1,
+                2
+              ],
+              "edition": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "shift-a",
+              "span_speech_fraction": [
+                0,
+                1
+              ],
+              "span_speech_frames": [
+                0,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                1
+              ],
+              "status": "calibrated"
+            },
+            {
+              "background_false_alarm_rate": [
+                0,
+                1
+              ],
+              "edition": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "shift-b",
+              "span_speech_fraction": [
+                1,
+                1
+              ],
+              "span_speech_frames": [
+                8,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                2
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "floor": {
+              "background": {
+                "frames": 8,
+                "positive": 4
+              },
+              "detected_speech_fraction": [
+                1,
+                1
+              ],
+              "edition": "floor",
+              "false_alarm_fraction": [
+                1,
+                2
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 8
+              },
+              "status": "ready"
+            },
+            "gate": {
+              "background": {
+                "frames": 8,
+                "positive": 0
+              },
+              "detected_speech_fraction": [
+                1,
+                2
+              ],
+              "edition": "gate",
+              "false_alarm_fraction": [
+                0,
+                1
+              ],
+              "speech": {
+                "frames": 8,
+                "positive": 4
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": true,
+          "observed": {
+            "frames": 16,
+            "positive": 8
+          },
+          "observed_by_edition": {
+            "floor": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            },
+            "gate": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "shift-a"
+            },
+            {
+              "detector": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "shift-b"
+            }
+          ],
+          "speech_fraction": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "prepared",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "prepared shift after append",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "accepted_authorization": null,
+        "parcels": [
+          {
+            "authorization": "1a0292a4bb6e07a2bd9fc848dcea5ec10b4587a470ad67cceea319d5364b320d",
+            "bytes_reserved": 8,
+            "frames": 8,
+            "mode": "listen",
+            "source_is_current": false
+          }
+        ],
+        "received": false,
+        "reel": "shift",
+        "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd",
+        "staged": 1
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "collect",
+        "/workspace/task-runs/acceptance/shift-append/artifacts/old-listen.envelope.json"
+      ],
+      "kind": "cli",
+      "label": "CLI collect of pre-append authorization is refused",
+      "rc": 1,
+      "stderr": {
+        "error": "source spans have changed since the offer was staged"
+      },
+      "stdout": null
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "receipt",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "CLI receipt absent before successful intake",
+      "rc": 1,
+      "stderr": {
+        "error": "the listener has no receipt for this reel"
+      },
+      "stdout": null
+    },
+    {
+      "db": "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+      "kind": "http-server",
+      "port": 41643
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "receipt",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "CLI receipt readback",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "authorization": "017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07",
+        "declared_mode": "native",
+        "envelope": {
+          "authorization": "017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07",
+          "wav_base64": "UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAABnAA7+0wIB/PsHXuGJE4n4CAfY9UAG+f8PAEsDu+D3AQ==",
+          "wave_sha256": "3b55c783c72e2a1e4c547106dbe9b37a08cc979b4ad96a7a79736195782db064"
+        },
+        "receipt": "1b33d89443a27895390f9d33a49dfac517d17aadc47b85d3b97051f62424a611",
+        "recording": {
+          "frames": 16,
+          "payload_bytes": 32,
+          "payload_sha256": "02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42",
+          "rate_hz": 8000,
+          "sample_width": 2
+        },
+        "reel": "shift",
+        "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "wav-out",
+        "receipt",
+        "shift",
+        "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-receipt.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out shift receipt #1",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 76,
+        "path": "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-receipt.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 16,
+          "payload_bytes": 32,
+          "payload_sha256": "02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42",
+          "peak": 8005,
+          "range": {
+            "negative": 7,
+            "positive": 9,
+            "zero": 0
+          },
+          "rate_hz": 8000,
+          "sample_width": 2
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "wav-out",
+        "receipt",
+        "shift",
+        "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-receipt-idempotent.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out shift receipt #2 (idempotent readback)",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 76,
+        "path": "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-receipt-idempotent.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 16,
+          "payload_bytes": 32,
+          "payload_sha256": "02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42",
+          "peak": 8005,
+          "range": {
+            "negative": 7,
+            "positive": 9,
+            "zero": 0
+          },
+          "rate_hz": 8000,
+          "sample_width": 2
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "wav-out",
+        "parcel",
+        "017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07",
+        "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-parcel.wav"
+      ],
+      "kind": "cli",
+      "label": "wav-out parcel authorization",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "file_bytes": 76,
+        "path": "/workspace/task-runs/acceptance/shift-append/artifacts/shift-native-parcel.wav",
+        "recording": {
+          "clipped_frames": 0,
+          "frames": 16,
+          "payload_bytes": 32,
+          "payload_sha256": "02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42",
+          "peak": 8005,
+          "range": {
+            "negative": 7,
+            "positive": 9,
+            "zero": 0
+          },
+          "rate_hz": 8000,
+          "sample_width": 2
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "check-media",
+        "shift"
+      ],
+      "kind": "cli",
+      "label": "check-media updated shift",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "findings": [
+          "same-recording"
+        ],
+        "incomplete_spans": [],
+        "missing_source_frames": 0,
+        "quantization": {
+          "deviations_from_encode": 0,
+          "first_deviation": null,
+          "format_bits": 16,
+          "largest_deviation_run": 0
+        },
+        "receipt": "1b33d89443a27895390f9d33a49dfac517d17aadc47b85d3b97051f62424a611",
+        "received_frames": 16,
+        "received_rate_hz": 8000,
+        "received_width": 2,
+        "reel": "shift",
+        "same_rate": true,
+        "same_samples": true,
+        "samples": {
+          "changed_frames": 0,
+          "compared_frames": 16,
+          "error_to_source_energy": [
+            0,
+            1
+          ],
+          "max_abs_error": 0,
+          "mean_square_error": [
+            0,
+            1
+          ],
+          "signed_bias": [
+            0,
+            1
+          ]
+        },
+        "source_frames": 16,
+        "source_rate_hz": 8000,
+        "source_spans": [
+          {
+            "detector": "floor",
+            "differences": {
+              "changed_frames": 0,
+              "compared_frames": 8,
+              "error_to_source_energy": [
+                0,
+                1
+              ],
+              "max_abs_error": 0,
+              "mean_square_error": [
+                0,
+                1
+              ],
+              "signed_bias": [
+                0,
+                1
+              ]
+            },
+            "intake": {
+              "compared_frames": 8,
+              "end_frame": 8,
+              "missing_frames": 0,
+              "start_frame": 0
+            },
+            "source_end": 8,
+            "source_start": 0,
+            "span": "shift-a"
+          },
+          {
+            "detector": "gate",
+            "differences": {
+              "changed_frames": 0,
+              "compared_frames": 8,
+              "error_to_source_energy": [
+                0,
+                1
+              ],
+              "max_abs_error": 0,
+              "mean_square_error": [
+                0,
+                1
+              ],
+              "signed_bias": [
+                0,
+                1
+              ]
+            },
+            "intake": {
+              "compared_frames": 8,
+              "end_frame": 16,
+              "missing_frames": 0,
+              "start_frame": 8
+            },
+            "source_end": 16,
+            "source_start": 8,
+            "span": "shift-b"
+          }
+        ],
+        "unmatched_received_frames": 0
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "append",
+        "/workspace/examples/shift-end.json"
+      ],
+      "kind": "cli",
+      "label": "idempotent re-append identical shift-end",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": false,
+        "frames": 16,
+        "rate_hz": 8000,
+        "reel": "shift",
+        "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "shift-a",
+            "positive": 4,
+            "source_digest": "514ce32a666f37cf921c820d5245a2e6277f5f2424ef912a8c7e689f07abe808",
+            "start": 0
+          },
+          {
+            "detector": "gate",
+            "end": 16,
+            "name": "shift-b",
+            "positive": 4,
+            "source_digest": "e3f0b354d56c26b6019775ae9643dbdd420168d8b31893514fbccabda3effac3",
+            "start": 8
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "append",
+        "/workspace/task-runs/acceptance/shift-append/docs/shift-c.json"
+      ],
+      "kind": "cli",
+      "label": "new continuation after intake is rejected by the close boundary",
+      "rc": 1,
+      "stderr": {
+        "error": "the listener already closed this reel"
+      },
+      "stdout": null
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/shift-append/shop.sqlite3",
+        "integrity"
+      ],
+      "kind": "cli",
+      "label": "append-scenario integrity",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "integrity": "ok",
+        "records": {
+          "intake": 1,
+          "references_by_edition": 2,
+          "spans": 2,
+          "staging": 2
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "calibrate",
+        "/workspace/task-runs/acceptance/scaling/docs/gate-scaled-7x.json"
+      ],
+      "kind": "cli",
+      "label": "calibrate scaled gate 7x",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 56,
+          "positive": 0
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          2
+        ],
+        "edition": "gate",
+        "false_alarm_fraction": [
+          0,
+          1
+        ],
+        "speech": {
+          "frames": 56,
+          "positive": 28
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "calibrate",
+        "/workspace/task-runs/acceptance/scaling/docs/floor-scaled-2x.json"
+      ],
+      "kind": "cli",
+      "label": "calibrate scaled floor 2x",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "background": {
+          "frames": 16,
+          "positive": 8
+        },
+        "created": true,
+        "detected_speech_fraction": [
+          1,
+          1
+        ],
+        "edition": "floor",
+        "false_alarm_fraction": [
+          1,
+          2
+        ],
+        "speech": {
+          "frames": 16,
+          "positive": 16
+        },
+        "status": "ready"
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "append",
+        "/workspace/examples/anchor.json"
+      ],
+      "kind": "cli",
+      "label": "scaling db append anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "anchor",
+        "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+        "spans": [
+          {
+            "detector": "gate",
+            "end": 8,
+            "name": "anchor-a",
+            "positive": 4,
+            "source_digest": "25b2bd588eb2053811b62b8df993989ff734ae9813a3d4c8a336ec4aa1fc7b75",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "append",
+        "/workspace/examples/broad.json"
+      ],
+      "kind": "cli",
+      "label": "scaling db append broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "created": true,
+        "frames": 8,
+        "rate_hz": 8000,
+        "reel": "broad",
+        "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "broad-a",
+            "positive": 4,
+            "source_digest": "339a8e2dcbd28c983b7509c7d2f95572c7c5a69fd23bd77d73bb6085ee5dc536",
+            "start": 0
+          }
+        ]
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "inspect",
+        "anchor"
+      ],
+      "kind": "cli",
+      "label": "scaling inspect anchor",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "gate"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 5001,
+          "minimum": -7842,
+          "zero_count": 0
+        },
+        "peak": 7842,
+        "rate_hz": 8000,
+        "reel": "anchor",
+        "source_digest": "dfc9553c5f59f73406290be331d8f23ad7b1faf632f2802a7bf3277c4f905997",
+        "spans": [
+          {
+            "detector": "gate",
+            "end": 8,
+            "name": "anchor-a",
+            "positive": 4,
+            "source_digest": "25b2bd588eb2053811b62b8df993989ff734ae9813a3d4c8a336ec4aa1fc7b75",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                0,
+                1
+              ],
+              "edition": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "anchor-a",
+              "span_speech_fraction": [
+                1,
+                1
+              ],
+              "span_speech_frames": [
+                8,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                2
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "gate": {
+              "background": {
+                "frames": 56,
+                "positive": 0
+              },
+              "detected_speech_fraction": [
+                1,
+                2
+              ],
+              "edition": "gate",
+              "false_alarm_fraction": [
+                0,
+                1
+              ],
+              "speech": {
+                "frames": 56,
+                "positive": 28
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": true,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "gate": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "gate",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "anchor-a"
+            }
+          ],
+          "speech_fraction": [
+            1,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "argv": [
+        "-m",
+        "reelbench",
+        "--db",
+        "/workspace/task-runs/acceptance/scaling/shop.sqlite3",
+        "inspect",
+        "broad"
+      ],
+      "kind": "cli",
+      "label": "scaling inspect broad",
+      "rc": 0,
+      "stderr": null,
+      "stdout": {
+        "acquisition": {
+          "edition_changes": [],
+          "source_spans": 1
+        },
+        "detector_editions": [
+          "floor"
+        ],
+        "duration_seconds": {
+          "denominator": 1000,
+          "numerator": 1
+        },
+        "frames": 8,
+        "opening_frames": {
+          "end_frame": 8,
+          "maximum": 5001,
+          "minimum": -7842,
+          "zero_count": 0
+        },
+        "peak": 7842,
+        "rate_hz": 8000,
+        "reel": "broad",
+        "source_digest": "4a5f9e55e5636f8e1e182d36bf62769290be555803fe1d3cdc0e1226d8e5a93d",
+        "spans": [
+          {
+            "detector": "floor",
+            "end": 8,
+            "name": "broad-a",
+            "positive": 4,
+            "source_digest": "339a8e2dcbd28c983b7509c7d2f95572c7c5a69fd23bd77d73bb6085ee5dc536",
+            "start": 0
+          }
+        ],
+        "witness": {
+          "attribution": [
+            {
+              "background_false_alarm_rate": [
+                1,
+                2
+              ],
+              "edition": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "observed_rate": [
+                1,
+                2
+              ],
+              "reasons": [],
+              "span": "broad-a",
+              "span_speech_fraction": [
+                0,
+                1
+              ],
+              "span_speech_frames": [
+                0,
+                1
+              ],
+              "speech_detection_rate": [
+                1,
+                1
+              ],
+              "status": "calibrated"
+            }
+          ],
+          "calibration_model": {
+            "attribution": "each registered source span is inverted with its own detector edition gold standard; inferred speech frame amounts are summed inside the original span attribution and divided by the reel frame total",
+            "bit_depth_rule": {
+              "listen_allowed_when": "calibrated whole-reel speech fraction is strictly below 1/2",
+              "listen_bits": 8,
+              "native_bits": 16,
+              "native_required_when": "evidence is insufficient or the estimate is at or above 1/2"
+            },
+            "equation": "observed_positive_rate = span_speech_share * speech_detection_rate + (1 - span_speech_share) * background_positive_rate",
+            "inversion": "span_speech_share = (observed_positive_rate - background_rate) / (speech_rate - background_rate)",
+            "kind": "edition-mixture-inversion"
+          },
+          "detectors": {
+            "floor": {
+              "background": {
+                "frames": 16,
+                "positive": 8
+              },
+              "detected_speech_fraction": [
+                1,
+                1
+              ],
+              "edition": "floor",
+              "false_alarm_fraction": [
+                1,
+                2
+              ],
+              "speech": {
+                "frames": 16,
+                "positive": 16
+              },
+              "status": "ready"
+            }
+          },
+          "evidence_status": "calibrated",
+          "half_threshold": [
+            1,
+            2
+          ],
+          "legacy_dashboard": {
+            "method": "observed-positive",
+            "native_required": true,
+            "speech_fraction": [
+              1,
+              2
+            ]
+          },
+          "method": "calibrated-mixture",
+          "native_required": false,
+          "observed": {
+            "frames": 8,
+            "positive": 4
+          },
+          "observed_by_edition": {
+            "floor": {
+              "frames": 8,
+              "positive": 4,
+              "positive_fraction": [
+                1,
+                2
+              ]
+            }
+          },
+          "reasons": [],
+          "spans": [
+            {
+              "detector": "floor",
+              "frames": 8,
+              "observed_positive": 4,
+              "span": "broad-a"
+            }
+          ],
+          "speech_fraction": [
+            0,
+            1
+          ]
+        }
+      }
+    },
+    {
+      "chosen": [
+        {
+          "bits": 16,
+          "frames": 8,
+          "mode": "native",
+          "payload_bytes": 16,
+          "reel": "anchor",
+          "wav": "task-runs/acceptance/alternative-precision/wav/anchor-native.wav"
+        },
+        {
+          "bits": 16,
+          "frames": 8,
+          "mode": "native",
+          "payload_bytes": 16,
+          "reel": "broad",
+          "wav": "task-runs/acceptance/alternative-precision/wav/broad-native.wav"
+        }
+      ],
+      "deferred": [
+        {
+          "least_allowed_payload_bytes": 8,
+          "modes": [
+            "native",
+            "listen"
+          ],
+          "reel": "spare",
+          "would_fit_remaining_capacity": false
+        }
+      ],
+      "kind": "alternative-precision",
+      "receipts": [
+        "48b75eacd43992117f7e2d719e0886e5bf7bb5795a055ba12c2ad4fb64ebe8e5",
+        "b99a76a383c8ebf6cf0e50220c311c28411a9f5517a5f1c3f5c9533e2726764b"
+      ],
+      "rule": "precision-first-native",
+      "waiting": [
+        "spare"
+      ]
+    }
+  ],
+  "run_dir": "/workspace/task-runs/acceptance"
+}

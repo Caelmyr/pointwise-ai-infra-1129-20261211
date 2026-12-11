@@ -1,0 +1,19 @@
+{
+  "authorization": "017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07",
+  "declared_mode": "native",
+  "envelope": {
+    "authorization": "017b226661f6683218900751f585ebc3c0edb56e554a153346949b7c26bc9a07",
+    "wav_base64": "UklGRkQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YSAAAABnAA7+0wIB/PsHXuGJE4n4CAfY9UAG+f8PAEsDu+D3AQ==",
+    "wave_sha256": "3b55c783c72e2a1e4c547106dbe9b37a08cc979b4ad96a7a79736195782db064"
+  },
+  "receipt": "1b33d89443a27895390f9d33a49dfac517d17aadc47b85d3b97051f62424a611",
+  "recording": {
+    "frames": 16,
+    "payload_bytes": 32,
+    "payload_sha256": "02aaca2c1bb7523637d5997500dc1c2effd31e6f0411cb17bd1d0c3089bdbd42",
+    "rate_hz": 8000,
+    "sample_width": 2
+  },
+  "reel": "shift",
+  "source_digest": "40710c80a69acb8907ce8509e1f91b958ba14daea56bffa18b1f819e9dd84ddd"
+}
